@@ -109,6 +109,41 @@ func TestEmptyLevelCannotBeDoubled(t *testing.T) {
 	}
 }
 
+func TestParseLevel(t *testing.T) {
+	tests := []struct {
+		name    string
+		input   string
+		want    uint64
+		wantErr bool
+	}{
+		{name: "единица", input: "1", want: 1},
+		{name: "тридцать два", input: "32", want: 32},
+		{name: "ноль", input: "0", wantErr: true},
+		{name: "не степень двойки", input: "3", wantErr: true},
+		{name: "отрицательное число", input: "-1", wantErr: true},
+		{name: "не число", input: "abc", wantErr: true},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			level, err := ParseLevel(tt.input)
+			if tt.wantErr {
+				if !errors.Is(err, ErrInvalidLevel) {
+					t.Fatalf("ParseLevel(%q) вернул ошибку %v, ожидалась %v", tt.input, err, ErrInvalidLevel)
+				}
+				return
+			}
+
+			if err != nil {
+				t.Fatalf("ParseLevel(%q) вернул неожиданную ошибку: %v", tt.input, err)
+			}
+			if level.Value() != tt.want {
+				t.Errorf("ParseLevel(%q).Value() = %d, ожидалось %d", tt.input, level.Value(), tt.want)
+			}
+		})
+	}
+}
+
 func mustNewLevel(t *testing.T, value uint64) Level {
 	t.Helper()
 
