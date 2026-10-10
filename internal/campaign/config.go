@@ -78,7 +78,7 @@ func NewConfig(
 		return rewardsCopy[i].Cashback.Value() < rewardsCopy[j].Cashback.Value()
 	})
 
-	expectedLevel := uint64(1)
+	expectedLevel := uint32(1)
 	maxRewardLevel := maxRewardCashback.Value()
 	tableComplete := false
 	for index, reward := range rewardsCopy {

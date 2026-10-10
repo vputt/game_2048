@@ -51,7 +51,7 @@ func TestDecodeValidConfig(t *testing.T) {
 		t.Fatalf("получено наград: %d, ожидалось 6", len(config.Rewards))
 	}
 	for index, reward := range config.Rewards {
-		want := uint64(1) << index
+		want := uint32(1) << index
 		if reward.Cashback.Value() != want {
 			t.Errorf("Rewards[%d].Cashback = %d, ожидалось %d", index, reward.Cashback.Value(), want)
 		}

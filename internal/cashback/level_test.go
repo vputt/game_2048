@@ -8,19 +8,19 @@ import (
 func TestNewLevel(t *testing.T) {
 	tests := []struct {
 		name    string
-		input   uint64
+		input   uint32
 		wantErr error
 	}{
 		{name: "valid level 1", input: 1},
 		{name: "valid level 2", input: 2},
 		{name: "valid level 4", input: 4},
 		{name: "valid level 32", input: 32},
-		{name: "valid largest power", input: uint64(1) << 63},
+		{name: "valid largest power", input: uint32(1) << 31},
 		{name: "invalid level 0", input: 0, wantErr: ErrInvalidLevel},
 		{name: "invalid level 3", input: 3, wantErr: ErrInvalidLevel},
 		{name: "invalid level 6", input: 6, wantErr: ErrInvalidLevel},
-		{name: "invalid max uint64", input: ^uint64(0), wantErr: ErrInvalidLevel},
-		{name: "invalid large odd level", input: (uint64(1) << 63) + 1, wantErr: ErrInvalidLevel},
+		{name: "invalid max uint32", input: ^uint32(0), wantErr: ErrInvalidLevel},
+		{name: "invalid large odd level", input: (uint32(1) << 31) + 1, wantErr: ErrInvalidLevel},
 	}
 
 	for _, tt := range tests {
@@ -61,14 +61,14 @@ func TestLevelZeroValue(t *testing.T) {
 func TestLevelDouble(t *testing.T) {
 	tests := []struct {
 		name    string
-		input   uint64
-		want    uint64
+		input   uint32
+		want    uint32
 		wantErr error
 	}{
 		{name: "one", input: 1, want: 2},
 		{name: "thirty two", input: 32, want: 64},
-		{name: "largest safe", input: uint64(1) << 62, want: uint64(1) << 63},
-		{name: "overflow", input: uint64(1) << 63, wantErr: ErrLevelOverflow},
+		{name: "largest safe", input: uint32(1) << 30, want: uint32(1) << 31},
+		{name: "overflow", input: uint32(1) << 31, wantErr: ErrLevelOverflow},
 	}
 
 	for _, tt := range tests {
@@ -113,13 +113,15 @@ func TestParseLevel(t *testing.T) {
 	tests := []struct {
 		name    string
 		input   string
-		want    uint64
+		want    uint32
 		wantErr bool
 	}{
 		{name: "единица", input: "1", want: 1},
 		{name: "тридцать два", input: "32", want: 32},
+		{name: "максимальная степень uint32", input: "2147483648", want: uint32(1) << 31},
 		{name: "ноль", input: "0", wantErr: true},
 		{name: "не степень двойки", input: "3", wantErr: true},
+		{name: "переполнение uint32", input: "4294967296", wantErr: true},
 		{name: "отрицательное число", input: "-1", wantErr: true},
 		{name: "не число", input: "abc", wantErr: true},
 	}
@@ -144,7 +146,7 @@ func TestParseLevel(t *testing.T) {
 	}
 }
 
-func mustNewLevel(t *testing.T, value uint64) Level {
+func mustNewLevel(t *testing.T, value uint32) Level {
 	t.Helper()
 
 	level, err := NewLevel(value)

@@ -9,11 +9,11 @@ import (
 
 // Level представляет точный уровень кэшбэка игровой плитки
 type Level struct {
-	value uint64
+	value uint32
 }
 
 // NewLevel создаёт уровень кэшбэка из положительной степени двойки
-func NewLevel(value uint64) (Level, error) {
+func NewLevel(value uint32) (Level, error) {
 	if value > 0 && value&(value-1) == 0 {
 		return Level{value: value}, nil
 	}
@@ -21,7 +21,7 @@ func NewLevel(value uint64) (Level, error) {
 }
 
 // Value возвращает числовое значение уровня кэшбэка
-func (l Level) Value() uint64 {
+func (l Level) Value() uint32 {
 	return l.value
 }
 
@@ -36,7 +36,7 @@ func (l Level) Double() (Level, error) {
 		return Level{}, ErrInvalidLevel
 	}
 
-	if l.value > ^uint64(0)/2 {
+	if l.value > ^uint32(0)/2 {
 		return Level{}, ErrLevelOverflow
 	}
 
@@ -45,12 +45,12 @@ func (l Level) Double() (Level, error) {
 
 // ParseLevel преобразует десятичную строку в проверенный уровень кэшбэка.
 func ParseLevel(value string) (Level, error) {
-	valueUint, err := strconv.ParseUint(value, 10, 64)
+	valueUint, err := strconv.ParseUint(value, 10, 32)
 	if err != nil {
 		return Level{}, fmt.Errorf("%w: %q", ErrInvalidLevel, value)
 	}
 
-	level, err := NewLevel(valueUint)
+	level, err := NewLevel(uint32(valueUint))
 	if err != nil {
 		return Level{}, fmt.Errorf("%w: %q", err, value)
 	}

@@ -27,7 +27,7 @@ func TestNewConfigSortsRewardsAndCopiesInput(t *testing.T) {
 		t.Fatalf("NewConfig() вернул неожиданную ошибку: %v", err)
 	}
 
-	for index, want := range []uint64{1, 2, 4} {
+	for index, want := range []uint32{1, 2, 4} {
 		if got := config.Rewards[index].Cashback.Value(); got != want {
 			t.Errorf("Rewards[%d].Cashback = %d, ожидалось %d", index, got, want)
 		}
@@ -107,7 +107,7 @@ func TestNewConfigRejectsDuplicateSpawnLevel(t *testing.T) {
 	}
 }
 
-func mustLevel(t *testing.T, value uint64) cashback.Level {
+func mustLevel(t *testing.T, value uint32) cashback.Level {
 	t.Helper()
 	level, err := cashback.NewLevel(value)
 	if err != nil {

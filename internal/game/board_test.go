@@ -89,7 +89,7 @@ func TestLevelAt(t *testing.T) {
 			}
 
 			for i, position := range tt.positions {
-				want := newTestLevel(t, uint64(1)<<i)
+				want := newTestLevel(t, uint32(1)<<i)
 				board, err = board.Place(position, want)
 				if err != nil {
 					t.Fatalf("Place(%+v) вернул неожиданную ошибку: %v", position, err)
@@ -265,7 +265,7 @@ func TestMaxLevel(t *testing.T) {
 
 	tiles := []struct {
 		position Position
-		value    uint64
+		value    uint32
 	}{
 		{position: Position{Row: 0, Column: 0}, value: 2},
 		{position: Position{Row: 1, Column: 2}, value: 16},
@@ -308,7 +308,28 @@ func TestCloneDeepCopiesCells(t *testing.T) {
 	}
 }
 
-func newTestLevel(t *testing.T, value uint64) cashback.Level {
+func TestBoardString(t *testing.T) {
+	board, err := NewBoard(2)
+	if err != nil {
+		t.Fatalf("NewBoard(2) вернул неожиданную ошибку: %v", err)
+	}
+
+	board, err = board.Place(Position{Row: 0, Column: 0}, newTestLevel(t, 1))
+	if err != nil {
+		t.Fatalf("Place() вернул неожиданную ошибку: %v", err)
+	}
+	board, err = board.Place(Position{Row: 1, Column: 1}, newTestLevel(t, 16))
+	if err != nil {
+		t.Fatalf("Place() вернул неожиданную ошибку: %v", err)
+	}
+
+	const want = "1 .\n. 16"
+	if got := board.String(); got != want {
+		t.Errorf("Board.String() = %q, ожидалось %q", got, want)
+	}
+}
+
+func newTestLevel(t *testing.T, value uint32) cashback.Level {
 	t.Helper()
 
 	level, err := cashback.NewLevel(value)
