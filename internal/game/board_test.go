@@ -1,12 +1,11 @@
 package game
 
 import (
+	"cashbackmerge/internal/cashback"
 	"errors"
 	"fmt"
 	"reflect"
 	"testing"
-
-	"cashbackmerge/internal/cashback"
 )
 
 func TestSizesBoard(t *testing.T) {

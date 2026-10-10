@@ -4,9 +4,12 @@ package game
 import "cashbackmerge/internal/cashback"
 
 const (
+	// DefaultBoardSize определяет размер поля по умолчанию
 	DefaultBoardSize = 4
-	MinBoardSize     = 2
-	MaxBoardSize     = 64
+	// MinBoardSize минимально допустимый размер поля
+	MinBoardSize = 2
+	// MaxBoardSize максимально допустимый размер поля
+	MaxBoardSize = 64
 )
 
 // Board представляет игровое поле, состоящее из квадратной сетки клеток
@@ -78,13 +81,13 @@ func (b Board) Clone() Board {
 
 // MaxLevel возвращает максимальный уровень кэшбэка на поле
 func (b Board) MaxLevel() cashback.Level {
-	max := cashback.Level{}
+	maxLevel := cashback.Level{}
 	for _, level := range b.cells {
-		if level.Value() > max.Value() {
-			max = level
+		if level.Value() > maxLevel.Value() {
+			maxLevel = level
 		}
 	}
-	return max
+	return maxLevel
 }
 
 // EmptyPositions возвращает срез всех пустых позиций на поле
