@@ -308,27 +308,6 @@ func TestCloneDeepCopiesCells(t *testing.T) {
 	}
 }
 
-func TestBoardString(t *testing.T) {
-	board, err := NewBoard(2)
-	if err != nil {
-		t.Fatalf("NewBoard(2) вернул неожиданную ошибку: %v", err)
-	}
-
-	board, err = board.Place(Position{Row: 0, Column: 0}, newTestLevel(t, 1))
-	if err != nil {
-		t.Fatalf("Place() вернул неожиданную ошибку: %v", err)
-	}
-	board, err = board.Place(Position{Row: 1, Column: 1}, newTestLevel(t, 16))
-	if err != nil {
-		t.Fatalf("Place() вернул неожиданную ошибку: %v", err)
-	}
-
-	const want = "1 .\n. 16"
-	if got := board.String(); got != want {
-		t.Errorf("Board.String() = %q, ожидалось %q", got, want)
-	}
-}
-
 func newTestLevel(t *testing.T, value uint32) cashback.Level {
 	t.Helper()
 

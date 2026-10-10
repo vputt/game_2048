@@ -2,6 +2,7 @@ package game
 
 import (
 	"cashbackmerge/internal/campaign"
+	"slices"
 	"testing"
 )
 
@@ -57,8 +58,10 @@ func TestNewInitialStateIsDeterministic(t *testing.T) {
 		t.Fatalf("второй NewInitialState() вернул неожиданную ошибку: %v", err)
 	}
 
-	if first.Board().String() != second.Board().String() {
-		t.Errorf("одинаковый seed создал разные поля:\n%s\nи\n%s", first.Board(), second.Board())
+	firstBoard := first.Board()
+	secondBoard := second.Board()
+	if firstBoard.Size() != secondBoard.Size() || !slices.Equal(firstBoard.cells, secondBoard.cells) {
+		t.Error("одинаковый seed создал разные поля")
 	}
 }
 

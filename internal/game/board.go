@@ -1,11 +1,7 @@
 // Package game содержит модель поля и состояние игровой сессии Cashback Merge
 package game
 
-import (
-	"cashbackmerge/internal/cashback"
-	"strconv"
-	"strings"
-)
+import "cashbackmerge/internal/cashback"
 
 const (
 	// DefaultBoardSize определяет размер поля по умолчанию
@@ -112,30 +108,4 @@ func (b Board) EmptyPositions() []Position {
 	}
 
 	return positions
-}
-
-// String возвращает текстовое представление поля по строкам
-func (b Board) String() string {
-	var builder strings.Builder
-
-	for row := 0; row < b.size; row++ {
-		if row > 0 {
-			builder.WriteByte('\n')
-		}
-
-		for column := 0; column < b.size; column++ {
-			if column > 0 {
-				builder.WriteByte(' ')
-			}
-
-			level := b.cells[row*b.size+column]
-			if level.IsEmpty() {
-				builder.WriteByte('.')
-				continue
-			}
-			builder.WriteString(strconv.FormatUint(uint64(level.Value()), 10))
-		}
-	}
-
-	return builder.String()
 }

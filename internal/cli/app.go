@@ -4,6 +4,7 @@ package cli
 import (
 	"cashbackmerge/internal/campaignjson"
 	"cashbackmerge/internal/game"
+	"cashbackmerge/internal/textview"
 	"fmt"
 	"io"
 	"os"
@@ -30,8 +31,8 @@ func Run(output io.Writer, options Options) error {
 		return fmt.Errorf("create initial state: %w", err)
 	}
 
-	if _, err = fmt.Fprintln(output, state.Board()); err != nil {
-		return fmt.Errorf("print initial board: %w", err)
+	if err = textview.RenderBoard(output, state.Board()); err != nil {
+		return fmt.Errorf("render initial board: %w", err)
 	}
 	return nil
 }
