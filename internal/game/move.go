@@ -16,6 +16,8 @@ func (b Board) Shift(direction Direction) (next Board, scoreDelta uint64, change
 	line := make([]cashback.Level, b.Size())
 
 	for lineIndex := 0; lineIndex < b.Size(); lineIndex++ {
+
+		// читаем строку в ее логическом порядке(в зависимости от направления хода)
 		for offset := 0; offset < b.Size(); offset++ {
 			position := linePosition(direction, lineIndex, offset, b.Size())
 			line[offset] = b.cells[position.Row*b.size+position.Column]
@@ -27,6 +29,7 @@ func (b Board) Shift(direction Direction) (next Board, scoreDelta uint64, change
 		}
 		scoreDelta += lineScore
 
+		// собираем строку обратно в том направлении, в котором она была
 		for offset, level := range merged {
 			position := linePosition(direction, lineIndex, offset, b.Size())
 			index := position.Row*b.size + position.Column
