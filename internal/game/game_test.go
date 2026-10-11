@@ -190,6 +190,52 @@ func TestGameMoveFinishesGameAtMovesLimit(t *testing.T) {
 	}
 }
 
+func TestGameMoveDoesNotFinishGameAtMaxRewardCashback(t *testing.T) {
+	currentGame, err := NewGame(newMaxRewardGameTestConfig(t), 42)
+	if err != nil {
+		t.Fatalf("NewGame() вернул неожиданную ошибку: %v", err)
+	}
+	currentGame.state.board = boardFromValues(t, [][]uint32{
+		{16, 16, 0, 0},
+		{0, 0, 0, 0},
+		{0, 0, 0, 0},
+		{0, 0, 0, 0},
+	})
+
+	if err = currentGame.Move(Left); err != nil {
+		t.Fatalf("Move() вернул неожиданную ошибку: %v", err)
+	}
+
+	state := currentGame.State()
+	if got := state.Board().MaxLevel().Value(); got != 32 {
+		t.Errorf("MaxLevel() = %d, ожидалось 32", got)
+	}
+	if state.IsFinished() {
+		t.Error("достижение максимального уровня награды не должно завершать игру")
+	}
+}
+
+func TestGameMoveRejectsInvalidDirectionWithoutChangingState(t *testing.T) {
+	currentGame, err := NewGame(newGameTestConfig(t), 42)
+	if err != nil {
+		t.Fatalf("NewGame() вернул неожиданную ошибку: %v", err)
+	}
+	want := currentGame.State()
+
+	err = currentGame.Move(Direction(100))
+	if !errors.Is(err, ErrInvalidDirection) {
+		t.Fatalf("Move() вернул ошибку %v, ожидалась %v", err, ErrInvalidDirection)
+	}
+
+	got := currentGame.State()
+	if !slices.Equal(got.board.cells, want.board.cells) ||
+		got.movesUsed != want.movesUsed ||
+		got.score != want.score ||
+		got.finished != want.finished {
+		t.Error("неверное направление изменило состояние игры")
+	}
+}
+
 func newGameTestConfig(t *testing.T) campaign.Config {
 	t.Helper()
 
@@ -205,6 +251,36 @@ func newGameTestConfig(t *testing.T) campaign.Config {
 		level,
 		probability,
 		[]campaign.Reward{{Cashback: level, Name: "starter"}},
+	)
+	if err != nil {
+		t.Fatalf("NewConfig() вернул неожиданную ошибку: %v", err)
+	}
+	return config
+}
+
+func newMaxRewardGameTestConfig(t *testing.T) campaign.Config {
+	t.Helper()
+
+	values := []uint32{1, 2, 4, 8, 16, 32}
+	rewardNames := []string{"starter", "basic", "bronze", "silver", "gold", "maximum"}
+	rewards := make([]campaign.Reward, len(values))
+	for index, value := range values {
+		rewards[index] = campaign.Reward{
+			Cashback: newTestLevel(t, value),
+			Name:     rewardNames[index],
+		}
+	}
+
+	probability, err := campaign.NewProbability(1_000_000)
+	if err != nil {
+		t.Fatalf("NewProbability() вернул неожиданную ошибку: %v", err)
+	}
+	config, err := campaign.NewConfig(
+		100,
+		[]campaign.SpawnRule{{Cashback: rewards[0].Cashback, Probability: probability}},
+		rewards[len(rewards)-1].Cashback,
+		probability,
+		rewards,
 	)
 	if err != nil {
 		t.Fatalf("NewConfig() вернул неожиданную ошибку: %v", err)
