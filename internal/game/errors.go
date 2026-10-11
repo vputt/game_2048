@@ -11,4 +11,6 @@ var (
 	ErrCellOccupied = errors.New("cell occupied: cannot place a tile in an occupied cell")
 	// ErrNoEmptyCells означает, что на поле нет свободной клетки для новой плитки
 	ErrNoEmptyCells = errors.New("no empty cells available for a new tile")
+	// ErrInvalidDirection означает, что передано неизвестное направление сдвига
+	ErrInvalidDirection = errors.New("invalid move direction")
 )
