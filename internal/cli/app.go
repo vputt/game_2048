@@ -26,10 +26,11 @@ func Run(output io.Writer, options Options) error {
 		return fmt.Errorf("close config: %w", closeErr)
 	}
 
-	state, err := game.NewInitialState(config, options.Seed)
+	currentGame, err := game.NewGame(config, options.Seed)
 	if err != nil {
-		return fmt.Errorf("create initial state: %w", err)
+		return fmt.Errorf("create game: %w", err)
 	}
+	state := currentGame.State()
 
 	if err = textview.RenderBoard(output, state.Board()); err != nil {
 		return fmt.Errorf("render initial board: %w", err)

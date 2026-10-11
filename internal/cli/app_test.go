@@ -9,8 +9,6 @@ import (
 )
 
 func TestRunLoadsConfigAndPrintsDeterministicInitialBoard(t *testing.T) {
-	t.Parallel()
-
 	const configJSON = `{
   "movesLimit": 10,
   "spawnRules": [{"cashback": "1", "probability": "1"}],

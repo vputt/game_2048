@@ -3,8 +3,6 @@ package game
 import "testing"
 
 func TestBoardHasValidMoves(t *testing.T) {
-	t.Parallel()
-
 	const overflowingLevel uint32 = 1 << 31
 	tests := []struct {
 		name  string
@@ -71,8 +69,6 @@ func TestBoardHasValidMoves(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			t.Parallel()
-
 			board := boardFromValues(t, test.board)
 			if got := board.HasValidMoves(); got != test.want {
 				t.Errorf("HasValidMoves() = %t, ожидалось %t", got, test.want)

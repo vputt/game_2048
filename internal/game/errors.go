@@ -13,4 +13,8 @@ var (
 	ErrNoEmptyCells = errors.New("no empty cells available for a new tile")
 	// ErrInvalidDirection означает, что передано неизвестное направление сдвига
 	ErrInvalidDirection = errors.New("invalid move direction")
+	// ErrInvalidMove означает, что сдвиг не изменил игровое поле
+	ErrInvalidMove = errors.New("invalid move: board did not change")
+	// ErrGameFinished означает, что игра уже завершена и больше не принимает ходы
+	ErrGameFinished = errors.New("game is already finished")
 )

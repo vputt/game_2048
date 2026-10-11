@@ -9,8 +9,6 @@ import (
 )
 
 func TestRenderBoard(t *testing.T) {
-	t.Parallel()
-
 	board, err := game.NewBoard(2)
 	if err != nil {
 		t.Fatalf("NewBoard() вернул неожиданную ошибку: %v", err)
@@ -46,8 +44,6 @@ func TestRenderBoard(t *testing.T) {
 }
 
 func TestRenderBoardReturnsWriterError(t *testing.T) {
-	t.Parallel()
-
 	board, err := game.NewBoard(2)
 	if err != nil {
 		t.Fatalf("NewBoard() вернул неожиданную ошибку: %v", err)

@@ -16,21 +16,20 @@ func (b Board) Shift(direction Direction) (next Board, scoreDelta uint64, change
 	line := make([]cashback.Level, b.Size())
 
 	for lineIndex := 0; lineIndex < b.Size(); lineIndex++ {
-
 		// читаем строку в ее логическом порядке(в зависимости от направления хода)
 		for offset := 0; offset < b.Size(); offset++ {
 			position := linePosition(direction, lineIndex, offset, b.Size())
 			line[offset] = b.cells[position.Row*b.size+position.Column]
 		}
 
-		merged, lineScore, mergeErr := mergeLine(line)
+		lineScore, mergeErr := mergeLine(line)
 		if mergeErr != nil {
 			return Board{}, 0, false, fmt.Errorf("merge line %d: %w", lineIndex, mergeErr)
 		}
 		scoreDelta += lineScore
 
 		// собираем строку обратно в том направлении, в котором она была
-		for offset, level := range merged {
+		for offset, level := range line {
 			position := linePosition(direction, lineIndex, offset, b.Size())
 			index := position.Row*b.size + position.Column
 			if level != b.cells[index] {
@@ -58,43 +57,49 @@ func linePosition(direction Direction, lineIndex, offset, size int) Position {
 	}
 }
 
-// mergeLine сдвигает непустые плитки к началу линии и объединяет соседние равные уровни
-// Одна исходная плитка может участвовать не более чем в одном слиянии
-func mergeLine(line []cashback.Level) (merged []cashback.Level, scoreDelta uint64, err error) {
-	// тк операция должна быть атомарной, не можем работать напрямую с line
-	// тк в случае ошибки на одном из этапов изначальная доска не должна измениться
-	// поэтмоу создаю независимый результат
-	merged = make([]cashback.Level, len(line))
+// mergeLine сдвигает непустые плитки к началу переданной рабочей линии
+// и объединяет соседние равные уровни на месте,
+// одна исходная плитка может участвовать не более чем в одном слиянии
+func mergeLine(line []cashback.Level) (scoreDelta uint64, err error) {
 
+	// перемещаем непустые пликти в начало
 	nonEmptyCount := 0
 	for _, level := range line {
 		if level.IsEmpty() {
 			continue
 		}
 
-		merged[nonEmptyCount] = level
+		line[nonEmptyCount] = level
 		nonEmptyCount++
 	}
+	// отчищаем все после найденных плиток
+	clear(line[nonEmptyCount:])
 
-	write := 0
-	for read := 0; read < nonEmptyCount; {
-		current := merged[read]
-		if read+1 < nonEmptyCount && current == merged[read+1] {
+	// обьединяем соседние плитки
+	write := 0                             // куда записываем результат
+	for read := 0; read < nonEmptyCount; { // проходимся только по непустым клеткам
+		current := line[read]
+		// если текущая и след плитка равны - мерджим
+		if read+1 < nonEmptyCount && current == line[read+1] {
 			doubled, doubleErr := current.Double()
 			if doubleErr != nil {
-				return nil, 0, doubleErr
+				return 0, doubleErr
 			}
 
-			merged[write] = doubled
+			line[write] = doubled
 			scoreDelta += uint64(doubled.Value())
 			read += 2
 		} else {
-			merged[write] = current
+			// просто двигаем плитку(например смерджили 2 плитки,
+			// надо подвинуть значение которое стояло после них)
+			line[write] = current
 			read++
 		}
+		// в любом случае двигаем указатель тк делали запись
 		write++
 	}
 
-	clear(merged[write:])
-	return merged, scoreDelta, nil
+	// удаляем лишние позиции
+	clear(line[write:])
+	return scoreDelta, nil
 }

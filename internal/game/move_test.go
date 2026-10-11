@@ -8,8 +8,6 @@ import (
 )
 
 func TestMergeLine(t *testing.T) {
-	t.Parallel()
-
 	tests := []struct {
 		name      string
 		line      []uint32
@@ -28,43 +26,33 @@ func TestMergeLine(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			t.Parallel()
-
 			line := levelsFromValues(t, test.line)
-			original := slices.Clone(line)
 
-			merged, score, err := mergeLine(line)
+			score, err := mergeLine(line)
 			if err != nil {
 				t.Fatalf("mergeLine() вернул неожиданную ошибку: %v", err)
 			}
-			if got := valuesFromLevels(merged); !slices.Equal(got, test.want) {
+			if got := valuesFromLevels(line); !slices.Equal(got, test.want) {
 				t.Errorf("mergeLine() = %v, ожидалось %v", got, test.want)
 			}
 			if score != test.wantScore {
 				t.Errorf("scoreDelta = %d, ожидалось %d", score, test.wantScore)
-			}
-			if !slices.Equal(line, original) {
-				t.Errorf("mergeLine() изменил исходную линию: получено %v, было %v", valuesFromLevels(line), test.line)
 			}
 		})
 	}
 }
 
 func TestMergeLineReturnsLevelOverflow(t *testing.T) {
-	t.Parallel()
-
 	const overflowingLevel uint32 = 1 << 31
 	line := levelsFromValues(t, []uint32{overflowingLevel, overflowingLevel})
 
-	_, _, err := mergeLine(line)
+	_, err := mergeLine(line)
 	if !errors.Is(err, cashback.ErrLevelOverflow) {
 		t.Fatalf("mergeLine() вернул ошибку %v, ожидалась %v", err, cashback.ErrLevelOverflow)
 	}
 }
 
 func TestBoardShift(t *testing.T) {
-	t.Parallel()
-
 	initial := [][]uint32{
 		{1, 0, 1},
 		{1, 2, 0},
@@ -115,8 +103,6 @@ func TestBoardShift(t *testing.T) {
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			t.Parallel()
-
 			board := boardFromValues(t, initial)
 			original := board.Clone()
 
@@ -141,8 +127,6 @@ func TestBoardShift(t *testing.T) {
 }
 
 func TestBoardShiftWithoutChanges(t *testing.T) {
-	t.Parallel()
-
 	board := boardFromValues(t, [][]uint32{
 		{1, 2},
 		{4, 8},
@@ -164,8 +148,6 @@ func TestBoardShiftWithoutChanges(t *testing.T) {
 }
 
 func TestBoardShiftRejectsInvalidDirection(t *testing.T) {
-	t.Parallel()
-
 	board := boardFromValues(t, [][]uint32{
 		{1, 0},
 		{0, 0},
@@ -178,8 +160,6 @@ func TestBoardShiftRejectsInvalidDirection(t *testing.T) {
 }
 
 func TestBoardShiftReturnsLevelOverflow(t *testing.T) {
-	t.Parallel()
-
 	const overflowingLevel uint32 = 1 << 31
 	board := boardFromValues(t, [][]uint32{
 		{overflowingLevel, overflowingLevel},
