@@ -61,7 +61,6 @@ func linePosition(direction Direction, lineIndex, offset, size int) Position {
 // и объединяет соседние равные уровни на месте,
 // одна исходная плитка может участвовать не более чем в одном слиянии
 func mergeLine(line []cashback.Level) (scoreDelta uint64, err error) {
-
 	// перемещаем непустые пликти в начало
 	nonEmptyCount := 0
 	for _, level := range line {
