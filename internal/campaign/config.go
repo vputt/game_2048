@@ -3,6 +3,7 @@ package campaign
 
 import (
 	"cashbackmerge/internal/cashback"
+	"math/bits"
 	"sort"
 	"strings"
 )
@@ -78,26 +79,8 @@ func NewConfig(
 		return rewardsCopy[i].Cashback.Value() < rewardsCopy[j].Cashback.Value()
 	})
 
-	expectedLevel := uint32(1)
-	maxRewardLevel := maxRewardCashback.Value()
-	tableComplete := false
-	for index, reward := range rewardsCopy {
-		if reward.Cashback.IsEmpty() || strings.TrimSpace(reward.Name) == "" {
-			return Config{}, ErrInvalidRewardTable
-		}
-		if reward.Cashback.Value() != expectedLevel {
-			return Config{}, ErrInvalidRewardTable
-		}
-
-		if expectedLevel == maxRewardLevel {
-			tableComplete = index == len(rewardsCopy)-1
-			break
-		}
-		expectedLevel *= 2
-	}
-
-	if !tableComplete {
-		return Config{}, ErrInvalidRewardTable
+	if err := validateRewardTable(maxRewardCashback, rewardsCopy); err != nil {
+		return Config{}, err
 	}
 
 	return Config{
@@ -107,4 +90,30 @@ func NewConfig(
 		MaxRewardAllowedRate: maxRewardAllowedRate,
 		Rewards:              rewardsCopy,
 	}, nil
+}
+
+func validateRewardTable(maxRewardCashback cashback.Level, rewards []Reward) error {
+	maxValue := maxRewardCashback.Value()
+	if maxValue == 0 {
+		return ErrInvalidRewardTable
+	}
+
+	expectedLen := bits.TrailingZeros32(maxValue) + 1
+	if len(rewards) != expectedLen {
+		return ErrInvalidRewardTable
+	}
+
+	for index, reward := range rewards {
+		expectedCashback := uint32(1) << index
+
+		if reward.Cashback.Value() != expectedCashback {
+			return ErrInvalidRewardTable
+		}
+
+		if strings.TrimSpace(reward.Name) == "" {
+			return ErrInvalidRewardTable
+		}
+	}
+
+	return nil
 }
