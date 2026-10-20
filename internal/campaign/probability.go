@@ -6,7 +6,8 @@ import (
 	"strings"
 )
 
-const probabilityScale uint32 = 1_000_000
+// ProbabilityScale задаёт количество миллионных долей в единичной вероятности.
+const ProbabilityScale uint32 = 1_000_000
 
 // Probability хранит вероятность в миллионных долях без потери точности
 type Probability struct {
@@ -15,7 +16,7 @@ type Probability struct {
 
 // NewProbability создаёт вероятность из количества миллионных долей
 func NewProbability(units uint32) (Probability, error) {
-	if units > probabilityScale {
+	if units > ProbabilityScale {
 		return Probability{}, ErrInvalidProbability
 	}
 	return Probability{units: units}, nil
@@ -73,7 +74,7 @@ func ParseDecimalProbability(value string) (Probability, error) {
 		if fractionUnits != 0 {
 			return Probability{}, ErrInvalidProbability
 		}
-		return NewProbability(probabilityScale)
+		return NewProbability(ProbabilityScale)
 	}
 	return NewProbability(fractionUnits)
 }
@@ -85,8 +86,8 @@ func (p Probability) Units() uint32 {
 
 // String возвращает точную десятичную запись вероятности
 func (p Probability) String() string {
-	integer := p.units / probabilityScale
-	fraction := p.units % probabilityScale
+	integer := p.units / ProbabilityScale
+	fraction := p.units % ProbabilityScale
 
 	if fraction == 0 {
 		return strconv.FormatUint(uint64(integer), 10)

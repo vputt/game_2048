@@ -56,13 +56,13 @@ func NewConfig(
 		uniqueSpawnLevels[rule.Cashback] = struct{}{}
 
 		units := rule.Probability.Units()
-		if units > probabilityScale-sum {
+		if units > ProbabilityScale-sum {
 			return Config{}, ErrInvalidProbabilitySum
 		}
 		sum += units
 	}
 
-	if sum != probabilityScale {
+	if sum != ProbabilityScale {
 		return Config{}, ErrInvalidProbabilitySum
 	}
 

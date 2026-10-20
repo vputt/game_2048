@@ -126,8 +126,8 @@ func TestRewardForDoesNotModifyRewards(t *testing.T) {
 func newRewardTestConfig(t *testing.T) Config {
 	t.Helper()
 
-	config, err := NewConfig(10, []SpawnRule{{Cashback: mustLevel(t, 1), Probability: mustProbability(t, probabilityScale)}},
-		mustLevel(t, 32), mustProbability(t, probabilityScale),
+	config, err := NewConfig(10, []SpawnRule{{Cashback: mustLevel(t, 1), Probability: mustProbability(t, ProbabilityScale)}},
+		mustLevel(t, 32), mustProbability(t, ProbabilityScale),
 		[]Reward{
 			{Cashback: mustLevel(t, 1), Name: "starter"},
 			{Cashback: mustLevel(t, 2), Name: "basic"},

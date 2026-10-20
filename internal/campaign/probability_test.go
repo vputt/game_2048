@@ -18,9 +18,9 @@ func TestParseDecimalProbability(t *testing.T) {
 		{input: "00.5", wantUnits: 500_000, wantText: "0.5"},
 		{input: "0.123456", wantUnits: 123_456, wantText: "0.123456"},
 		{input: "0.850000", wantUnits: 850_000, wantText: "0.85"},
-		{input: "1", wantUnits: probabilityScale, wantText: "1"},
-		{input: "1.000000", wantUnits: probabilityScale, wantText: "1"},
-		{input: "0001.000000", wantUnits: probabilityScale, wantText: "1"},
+		{input: "1", wantUnits: ProbabilityScale, wantText: "1"},
+		{input: "1.000000", wantUnits: ProbabilityScale, wantText: "1"},
+		{input: "0001.000000", wantUnits: ProbabilityScale, wantText: "1"},
 	}
 
 	for _, tt := range tests {

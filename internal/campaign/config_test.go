@@ -47,7 +47,7 @@ func TestNewConfigRejectsInvalidRewardTable(t *testing.T) {
 	level1 := mustLevel(t, 1)
 	level2 := mustLevel(t, 2)
 	level4 := mustLevel(t, 4)
-	one := mustProbability(t, probabilityScale)
+	one := mustProbability(t, ProbabilityScale)
 	spawnRules := []SpawnRule{{Cashback: level1, Probability: one}}
 
 	tests := []struct {
@@ -73,7 +73,7 @@ func TestNewConfigRejectsInvalidRewardTable(t *testing.T) {
 
 func TestNewConfigRejectsEmptyMaxRewardCashback(t *testing.T) {
 	level1 := mustLevel(t, 1)
-	one := mustProbability(t, probabilityScale)
+	one := mustProbability(t, ProbabilityScale)
 
 	_, err := NewConfig(
 		10,
@@ -89,8 +89,8 @@ func TestNewConfigRejectsEmptyMaxRewardCashback(t *testing.T) {
 
 func TestNewConfigRejectsDuplicateSpawnLevel(t *testing.T) {
 	level1 := mustLevel(t, 1)
-	half := mustProbability(t, probabilityScale/2)
-	one := mustProbability(t, probabilityScale)
+	half := mustProbability(t, ProbabilityScale/2)
+	one := mustProbability(t, ProbabilityScale)
 
 	_, err := NewConfig(
 		10,
