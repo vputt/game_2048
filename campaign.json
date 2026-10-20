@@ -1,0 +1,41 @@
+{
+    "movesLimit": 40,
+    "spawnRules": [
+        {
+            "cashback": "1",
+            "probability": "0.85"
+        },
+        {
+            "cashback": "2",
+            "probability": "0.15"
+        }
+    ],
+    "maxRewardCashback": "32",
+    "maxRewardAllowedRate": "0.20",
+    "rewards": [
+        {
+            "cashback": "1",
+            "name": "starter"
+        },
+        {
+            "cashback": "2",
+            "name": "basic"
+        },
+        {
+            "cashback": "4",
+            "name": "bronze"
+        },
+        {
+            "cashback": "8",
+            "name": "silver"
+        },
+        {
+            "cashback": "16",
+            "name": "gold"
+        },
+        {
+            "cashback": "32",
+            "name": "maximum"
+        }
+    ]
+}

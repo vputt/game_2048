@@ -222,8 +222,10 @@ make run ARGS="play --config campaign.json --seed 42"
 Для пакетной симуляции и сохранения JSON-отчёта:
 
 ```sh
-go run ./cmd/cashback-merge simulate --config campaign.json --players 10000 --strategy random --seed 42 --output report.json
+go run ./cmd/cashback-merge simulate --config campaign.json --players 10000 --strategy random --seed 42 --output output.json
 ```
+
+В репозитории приложены готовая конфигурация [`campaign.json`](campaign.json) и сформированный по ней отчёт [`output.json`](output.json). Симуляция выполнена для `10 000` игроков со стратегией `random` и seed `42`. Максимальную награду получили `917` игроков, фактическая доля составила `0.0917` при допустимой `0.2`, поэтому итоговый статус кампании `OK`
 
 На текущем этапе CLI создаёт и выводит начальное поле, а игровой пакет предоставляет полный метод `Game.Move`. Точка обозначает пустую клетку:
 

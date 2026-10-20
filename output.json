@@ -1,0 +1,25 @@
+{
+ "players": 10000,
+ "movesLimit": 40,
+ "seed": 42,
+ "strategy": "random",
+ "totalScore": 1237426,
+ "maxScore": 192,
+ "maxRewardPlayers": 917,
+ "maxRewardAllowedRate": "0.2",
+ "status": "OK",
+ "maxCashbackDistribution": {
+  "16": 8719,
+  "32": 917,
+  "4": 1,
+  "8": 363
+ },
+ "rewardDistribution": {
+  "bronze": 1,
+  "gold": 8719,
+  "maximum": 917,
+  "silver": 363
+ },
+ "averageScore": 123.7426,
+ "actualMaxRewardRate": 0.0917
+}
