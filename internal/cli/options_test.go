@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"flag"
+	"strings"
 	"testing"
 )
 
@@ -77,8 +78,12 @@ func TestParseOptionsRejectsInvalidArguments(t *testing.T) {
 }
 
 func TestParseOptionsHelp(t *testing.T) {
-	_, err := ParseOptions([]string{"--help"}, &bytes.Buffer{})
+	var output bytes.Buffer
+	_, err := ParseOptions([]string{"--help"}, &output)
 	if !errors.Is(err, flag.ErrHelp) {
 		t.Fatalf("ParseOptions() вернул ошибку %v, ожидалась %v", err, flag.ErrHelp)
+	}
+	if !strings.Contains(output.String(), "cashback-merge <command> [options]") {
+		t.Errorf("справка не содержит общий формат запуска: %q", output.String())
 	}
 }

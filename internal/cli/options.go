@@ -57,14 +57,24 @@ func ParseOptions(args []string, output io.Writer) (Options, error) {
 		simulate, err := parseSimulateOptions(args[1:], output)
 		return Options{Command: CommandSimulate, Simulate: simulate}, err
 	case "-h", "--help":
-		_, _ = fmt.Fprintln(output, `usage:
-		cashback-merge play -config <path> [-seed <number>]
-		cashback-merge simulate -config <path> -players <count> -output <path> [-strategy random] [-seed <number>]`)
+		printUsage(output)
 
 		return Options{}, flag.ErrHelp
 	default:
 		return Options{}, fmt.Errorf("unknown command %q: use play or simulate", args[0])
 	}
+}
+
+func printUsage(output io.Writer) {
+	_, _ = fmt.Fprintf(output, `Usage:
+  cashback-merge <command> [options]
+
+Commands:
+  %s      start one game
+  %s  run batch simulation
+
+Use "cashback-merge <command> -help" for command options.
+`, CommandPlay, CommandSimulate)
 }
 
 func parsePlayOptions(args []string, output io.Writer) (PlayOptions, error) {
