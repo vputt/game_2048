@@ -11,10 +11,14 @@ import (
 )
 
 var (
-	ErrInvalidPlayers      = errors.New("players must be positive")
+	// ErrInvalidPlayers означает, что число игроков не положительное
+	ErrInvalidPlayers = errors.New("players must be positive")
+	// ErrInvalidStrategyName означает, что имя стратегии пустое
 	ErrInvalidStrategyName = errors.New("strategy name must not be empty")
-	ErrNilStrategyFactory  = errors.New("strategy factory create function must not be nil")
-	ErrNilStrategy         = errors.New("strategy factory returned nil")
+	// ErrNilStrategyFactory означает, что фабрика не содержит функцию создания стратегии
+	ErrNilStrategyFactory = errors.New("strategy factory create function must not be nil")
+	// ErrNilStrategy означает, что фабрика вернула nil вместо стратегии
+	ErrNilStrategy = errors.New("strategy factory returned nil")
 )
 
 // RunGame запускает одну игру с независимыми генераторами игры и стратегии
@@ -64,7 +68,7 @@ func runGame(config campaign.Config, gameSeed uint64, strategy Strategy) (Result
 	}, nil
 }
 
-// Run запускает заданное число игр и собирает агрегированный отчёт.
+// Run запускает заданное число игр и собирает агрегированный отчёт
 func Run(config campaign.Config, players int, seed uint64, newStrategy StrategyFactory) (Report, error) {
 	if players <= 0 {
 		return Report{}, ErrInvalidPlayers
@@ -88,7 +92,7 @@ func Run(config campaign.Config, players int, seed uint64, newStrategy StrategyF
 	}
 	seedGenerator := rand.New(rand.NewPCG(seed, 0))
 
-	for player := 0; player < players; player++ {
+	for player := range players {
 		gameSeed := seedGenerator.Uint64()
 		strategySeed := seedGenerator.Uint64()
 		strategy := newStrategy.Create(strategySeed)
@@ -116,8 +120,9 @@ func Run(config campaign.Config, players int, seed uint64, newStrategy StrategyF
 }
 
 func rewardRateStatus(maxRewardPlayers, players int, allowed campaign.Probability) ReportStatus {
-	actualScaled := uint64(maxRewardPlayers) * uint64(campaign.ProbabilityScale)
-	allowedScaled := uint64(players) * uint64(allowed.Units())
+	// Оба значения формируются из проверенного положительного числа игроков
+	actualScaled := uint64(maxRewardPlayers) * uint64(campaign.ProbabilityScale) //nolint:gosec
+	allowedScaled := uint64(players) * uint64(allowed.Units())                   //nolint:gosec
 	if actualScaled <= allowedScaled {
 		return StatusOK
 	}

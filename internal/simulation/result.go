@@ -5,19 +5,23 @@ import (
 	"cashbackmerge/internal/cashback"
 )
 
+// Result содержит итог одной завершённой игры
 type Result struct {
 	MaxCashback cashback.Level
 	Reward      campaign.Reward
 	Score       uint64
 }
 
+// ReportStatus показывает, соблюдено ли ограничение на максимальную награду
 type ReportStatus string
 
+// Статусы проверки допустимой доли максимальной награды
 const (
 	StatusOK     ReportStatus = "OK"
 	StatusFailed ReportStatus = "FAILED"
 )
 
+// Report содержит агрегированные результаты серии игр
 type Report struct {
 	Players                 int
 	MovesLimit              int

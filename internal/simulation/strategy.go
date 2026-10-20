@@ -3,6 +3,7 @@ package simulation
 
 import "cashbackmerge/internal/game"
 
+// Strategy выбирает следующий ход на основании текущего состояния доски
 type Strategy interface {
 	ChooseMove(game.Board) (game.Direction, error)
 }

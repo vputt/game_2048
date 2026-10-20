@@ -1,5 +1,6 @@
 package game
 
+// ValidDirections возвращает направления, в которых состояние доски изменится
 func (b Board) ValidDirections() ([]Direction, error) {
 	out := []Direction{}
 
