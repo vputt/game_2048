@@ -1,4 +1,5 @@
 {
+    "boardSize": 4,
     "movesLimit": 40,
     "spawnRules": [
         {

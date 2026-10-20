@@ -2,16 +2,31 @@ package cli
 
 import (
 	"bytes"
+	"cashbackmerge/internal/strategy"
 	"encoding/json"
 	"os"
 	"path/filepath"
 	"testing"
 )
 
+func TestStrategyFactoryCreatesGreedyScore(t *testing.T) {
+	factory, err := strategyFactory(greedyScoreStrategy)
+	if err != nil {
+		t.Fatalf("strategyFactory() вернул неожиданную ошибку: %v", err)
+	}
+	if factory.Name != greedyScoreStrategy {
+		t.Errorf("Name = %q, ожидалось %q", factory.Name, greedyScoreStrategy)
+	}
+	if _, ok := factory.Create(42).(*strategy.GreedyScore); !ok {
+		t.Errorf("Create() создал стратегию типа %T, ожидался *strategy.GreedyScore", factory.Create(42))
+	}
+}
+
 func TestRunSimulationCreatesReproducibleJSONReport(t *testing.T) {
 	tempDir := t.TempDir()
 	configPath := filepath.Join(tempDir, "campaign.json")
 	const configJSON = `{
+		"boardSize": 4,
 		"movesLimit": 3,
 		"spawnRules": [{"cashback": "1", "probability": "1"}],
 		"maxRewardCashback": "2",

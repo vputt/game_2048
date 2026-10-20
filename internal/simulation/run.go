@@ -83,6 +83,7 @@ func Run(config campaign.Config, players int, seed uint64, newStrategy StrategyF
 
 	report := Report{
 		Players:                 players,
+		BoardSize:               config.BoardSize,
 		MovesLimit:              config.MovesLimit,
 		Seed:                    seed,
 		StrategyName:            strategyName,

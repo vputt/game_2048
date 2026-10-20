@@ -3,6 +3,8 @@ package campaign
 import "errors"
 
 var (
+	// ErrInvalidBoardSize означает, что размер игрового поля находится вне допустимого диапазона
+	ErrInvalidBoardSize = errors.New("board size must be between 2 and 64")
 	// ErrInvalidMovesLimit означает, что лимит ходов неположительный
 	ErrInvalidMovesLimit = errors.New("moves limit must be positive")
 	// ErrEmptySpawnRules означает, что правила появления плиток не заданы

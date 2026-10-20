@@ -10,6 +10,7 @@ import (
 
 func TestRunLoadsConfigAndPrintsDeterministicInitialBoard(t *testing.T) {
 	const configJSON = `{
+		"boardSize": 4,
 		"movesLimit": 10,
 		"spawnRules": [{"cashback": "1", "probability": "1"}],
 		"maxRewardCashback": "1",

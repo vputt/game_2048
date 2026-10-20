@@ -22,9 +22,12 @@ func TestNewConfigSortsRewardsAndCopiesInput(t *testing.T) {
 		{Cashback: level2, Name: "silver"},
 	}
 
-	config, err := NewConfig(10, spawnRules, level4, half, rewards)
+	config, err := NewConfig(4, 10, spawnRules, level4, half, rewards)
 	if err != nil {
 		t.Fatalf("NewConfig() вернул неожиданную ошибку: %v", err)
+	}
+	if config.BoardSize != 4 {
+		t.Errorf("BoardSize = %d, ожидалось 4", config.BoardSize)
 	}
 
 	for index, want := range []uint32{1, 2, 4} {
@@ -40,6 +43,15 @@ func TestNewConfigSortsRewardsAndCopiesInput(t *testing.T) {
 	}
 	if config.Rewards[2].Cashback.Value() != 4 {
 		t.Error("Config.Rewards изменился после изменения входного среза")
+	}
+}
+
+func TestNewConfigRejectsInvalidBoardSize(t *testing.T) {
+	for _, boardSize := range []int{MinBoardSize - 1, MaxBoardSize + 1} {
+		_, err := NewConfig(boardSize, 1, nil, cashback.Level{}, Probability{}, nil)
+		if !errors.Is(err, ErrInvalidBoardSize) {
+			t.Fatalf("NewConfig() с размером %d вернул ошибку %v, ожидалась %v", boardSize, err, ErrInvalidBoardSize)
+		}
 	}
 }
 
@@ -63,7 +75,7 @@ func TestNewConfigRejectsInvalidRewardTable(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			_, err := NewConfig(10, spawnRules, level4, one, tt.rewards)
+			_, err := NewConfig(4, 10, spawnRules, level4, one, tt.rewards)
 			if !errors.Is(err, ErrInvalidRewardTable) {
 				t.Fatalf("NewConfig() вернул ошибку %v, ожидалась %v", err, ErrInvalidRewardTable)
 			}
@@ -76,6 +88,7 @@ func TestNewConfigRejectsEmptyMaxRewardCashback(t *testing.T) {
 	one := mustProbability(t, ProbabilityScale)
 
 	_, err := NewConfig(
+		4,
 		10,
 		[]SpawnRule{{Cashback: level1, Probability: one}},
 		cashback.Level{},
@@ -93,6 +106,7 @@ func TestNewConfigRejectsDuplicateSpawnLevel(t *testing.T) {
 	one := mustProbability(t, ProbabilityScale)
 
 	_, err := NewConfig(
+		4,
 		10,
 		[]SpawnRule{
 			{Cashback: level1, Probability: half},

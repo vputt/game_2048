@@ -1,0 +1,24 @@
+{
+ "players": 10000,
+ "boardSize": 4,
+ "movesLimit": 40,
+ "seed": 42,
+ "strategy": "greedy-score",
+ "totalScore": 1446460,
+ "maxScore": 204,
+ "maxRewardPlayers": 3697,
+ "maxRewardAllowedRate": "0.2",
+ "status": "FAILED",
+ "maxCashbackDistribution": {
+  "16": 6283,
+  "32": 3697,
+  "8": 20
+ },
+ "rewardDistribution": {
+  "gold": 6283,
+  "maximum": 3697,
+  "silver": 20
+ },
+ "averageScore": 144.646,
+ "actualMaxRewardRate": 0.3697
+}

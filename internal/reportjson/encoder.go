@@ -12,6 +12,7 @@ import (
 
 type reportJSON struct {
 	Players                 int            `json:"players"`
+	BoardSize               int            `json:"boardSize"`
 	MovesLimit              int            `json:"movesLimit"`
 	Seed                    uint64         `json:"seed"`
 	StrategyName            string         `json:"strategy"`
@@ -56,6 +57,7 @@ func toReportJSON(report simulation.Report) reportJSON {
 
 	return reportJSON{
 		Players:                 report.Players,
+		BoardSize:               report.BoardSize,
 		MovesLimit:              report.MovesLimit,
 		Seed:                    report.Seed,
 		StrategyName:            report.StrategyName,

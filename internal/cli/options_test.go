@@ -49,6 +49,22 @@ func TestParseSimulateOptions(t *testing.T) {
 	}
 }
 
+func TestParseSimulateOptionsAcceptsGreedyScore(t *testing.T) {
+	options, err := ParseOptions([]string{
+		"simulate",
+		"-config", "campaign.json",
+		"-players", "100",
+		"-strategy", greedyScoreStrategy,
+		"-output", "report.json",
+	}, &bytes.Buffer{})
+	if err != nil {
+		t.Fatalf("ParseOptions() вернул неожиданную ошибку: %v", err)
+	}
+	if options.Simulate.Strategy != greedyScoreStrategy {
+		t.Errorf("Strategy = %q, ожидалось %q", options.Simulate.Strategy, greedyScoreStrategy)
+	}
+}
+
 func TestParseOptionsRejectsInvalidArguments(t *testing.T) {
 	tests := []struct {
 		name string

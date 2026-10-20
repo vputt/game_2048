@@ -8,6 +8,13 @@ import (
 	"strings"
 )
 
+const (
+	// MinBoardSize задаёт минимальный поддерживаемый размер стороны игрового поля
+	MinBoardSize = 2
+	// MaxBoardSize задаёт максимальный поддерживаемый размер стороны игрового поля
+	MaxBoardSize = 64
+)
+
 // SpawnRule задаёт уровень и точную вероятность появления новой плитки
 type SpawnRule struct {
 	Cashback    cashback.Level
@@ -22,6 +29,7 @@ type Reward struct {
 
 // Config содержит проверенные правила одной промокампании
 type Config struct {
+	BoardSize            int
 	MovesLimit           int
 	SpawnRules           []SpawnRule
 	MaxRewardCashback    cashback.Level
@@ -31,12 +39,16 @@ type Config struct {
 
 // NewConfig создаёт конфигурацию кампании после проверки всех доменных инвариантов
 func NewConfig(
+	boardSize int,
 	movesLimit int,
 	spawnRules []SpawnRule,
 	maxRewardCashback cashback.Level,
 	maxRewardAllowedRate Probability,
 	rewards []Reward,
 ) (Config, error) {
+	if boardSize < MinBoardSize || boardSize > MaxBoardSize {
+		return Config{}, ErrInvalidBoardSize
+	}
 	if movesLimit <= 0 {
 		return Config{}, ErrInvalidMovesLimit
 	}
@@ -84,6 +96,7 @@ func NewConfig(
 	}
 
 	return Config{
+		BoardSize:            boardSize,
 		MovesLimit:           movesLimit,
 		SpawnRules:           append([]SpawnRule(nil), spawnRules...),
 		MaxRewardCashback:    maxRewardCashback,

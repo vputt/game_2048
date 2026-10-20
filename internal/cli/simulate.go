@@ -50,6 +50,13 @@ func strategyFactory(name string) (simulation.StrategyFactory, error) {
 				return strategy.NewRandom(seed)
 			},
 		}, nil
+	case greedyScoreStrategy:
+		return simulation.StrategyFactory{
+			Name: greedyScoreStrategy,
+			Create: func(uint64) simulation.Strategy {
+				return strategy.NewGreedyScore()
+			},
+		}, nil
 	default:
 		return simulation.StrategyFactory{}, fmt.Errorf("unknown strategy %q", name)
 	}

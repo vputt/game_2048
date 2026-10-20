@@ -24,6 +24,7 @@ const (
 // Report содержит агрегированные результаты серии игр
 type Report struct {
 	Players                 int
+	BoardSize               int
 	MovesLimit              int
 	Seed                    uint64
 	StrategyName            string

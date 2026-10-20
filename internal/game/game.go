@@ -18,7 +18,7 @@ type Game struct {
 
 // NewGame создаёт воспроизводимую игровую сессию с двумя начальными плитками
 func NewGame(config campaign.Config, seed uint64) (*Game, error) {
-	board, err := NewBoard(DefaultBoardSize)
+	board, err := NewBoard(config.BoardSize)
 	if err != nil {
 		return nil, err
 	}

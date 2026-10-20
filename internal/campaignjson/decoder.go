@@ -12,6 +12,7 @@ import (
 
 // configJSON описывает внешний JSON-формат до преобразования в доменные типы
 type configJSON struct {
+	BoardSize            int             `json:"boardSize"`
 	MovesLimit           int             `json:"movesLimit"`
 	SpawnRules           []spawnRuleJSON `json:"spawnRules"`
 	MaxRewardCashback    string          `json:"maxRewardCashback"`
@@ -73,6 +74,7 @@ func parseConfig(raw configJSON) (campaign.Config, error) {
 	}
 
 	config, err := campaign.NewConfig(
+		raw.BoardSize,
 		raw.MovesLimit,
 		spawnRules,
 		maxRewardCashback,

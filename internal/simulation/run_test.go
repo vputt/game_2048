@@ -104,6 +104,9 @@ func TestRunAggregatesResultsAndChecksRewardRate(t *testing.T) {
 			if report.Players != players || report.MovesLimit != config.MovesLimit {
 				t.Errorf("метаданные отчёта: Players=%d, MovesLimit=%d", report.Players, report.MovesLimit)
 			}
+			if report.BoardSize != config.BoardSize {
+				t.Errorf("BoardSize = %d, ожидалось %d", report.BoardSize, config.BoardSize)
+			}
 			if report.StrategyName != "first-valid" {
 				t.Errorf("StrategyName = %q, ожидалось %q", report.StrategyName, "first-valid")
 			}
@@ -233,6 +236,7 @@ func newSimulationConfig(t *testing.T, movesLimit int, maxReward, allowedUnits u
 	}
 
 	config, err := campaign.NewConfig(
+		game.DefaultBoardSize,
 		movesLimit,
 		[]campaign.SpawnRule{{
 			Cashback:    mustSimulationLevel(t, 1),

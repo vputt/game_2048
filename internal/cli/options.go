@@ -9,8 +9,9 @@ import (
 )
 
 const (
-	defaultSeed     uint64 = 1
-	defaultStrategy        = "random"
+	defaultSeed         uint64 = 1
+	defaultStrategy            = "random"
+	greedyScoreStrategy        = "greedy-score"
 
 	// CommandPlay запускает одну игру
 	CommandPlay Command = "play"

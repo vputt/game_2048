@@ -17,6 +17,7 @@ func TestEncode(t *testing.T) {
 	allowedRate := mustProbability(t, "0.2")
 	report := simulation.Report{
 		Players:                 2,
+		BoardSize:               5,
 		MovesLimit:              50,
 		Seed:                    42,
 		StrategyName:            "random",
@@ -41,6 +42,7 @@ func TestEncode(t *testing.T) {
 
 	want := reportJSON{
 		Players:                 2,
+		BoardSize:               5,
 		MovesLimit:              50,
 		Seed:                    42,
 		StrategyName:            "random",

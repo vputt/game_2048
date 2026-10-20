@@ -9,6 +9,7 @@ import (
 )
 
 const validConfigJSON = `{
+  "boardSize": 4,
   "movesLimit": 100,
   "spawnRules": [
     {"cashback": "1", "probability": "0.85"},
@@ -35,6 +36,9 @@ func TestDecodeValidConfig(t *testing.T) {
 	if config.MovesLimit != 100 {
 		t.Errorf("MovesLimit = %d, ожидалось 100", config.MovesLimit)
 	}
+	if config.BoardSize != 4 {
+		t.Errorf("BoardSize = %d, ожидалось 4", config.BoardSize)
+	}
 	if len(config.SpawnRules) != 2 {
 		t.Fatalf("получено правил появления: %d, ожидалось 2", len(config.SpawnRules))
 	}
@@ -55,6 +59,15 @@ func TestDecodeValidConfig(t *testing.T) {
 		if reward.Cashback.Value() != want {
 			t.Errorf("Rewards[%d].Cashback = %d, ожидалось %d", index, reward.Cashback.Value(), want)
 		}
+	}
+}
+
+func TestDecodeRejectsInvalidBoardSize(t *testing.T) {
+	input := strings.Replace(validConfigJSON, `"boardSize": 4`, `"boardSize": 1`, 1)
+
+	_, err := Decode(strings.NewReader(input))
+	if !errors.Is(err, campaign.ErrInvalidBoardSize) {
+		t.Fatalf("Decode() вернул ошибку %v, ожидалась %v", err, campaign.ErrInvalidBoardSize)
 	}
 }
 

@@ -3,6 +3,7 @@ package game
 import (
 	"cashbackmerge/internal/campaign"
 	"errors"
+	"fmt"
 	"slices"
 	"testing"
 )
@@ -44,6 +45,26 @@ func TestNewGame(t *testing.T) {
 				t.Errorf("начальная плитка имеет уровень %d, ожидался 1", level.Value())
 			}
 		}
+	}
+}
+
+func TestNewGameUsesConfiguredBoardSize(t *testing.T) {
+	for _, boardSize := range []int{4, 5} {
+		t.Run(fmt.Sprintf("%dx%d", boardSize, boardSize), func(t *testing.T) {
+			config := newGameTestConfigWithBoardSize(t, boardSize)
+			currentGame, err := NewGame(config, 42)
+			if err != nil {
+				t.Fatalf("NewGame() вернул неожиданную ошибку: %v", err)
+			}
+
+			board := currentGame.State().Board()
+			if board.Size() != boardSize {
+				t.Errorf("размер поля = %d, ожидалось %d", board.Size(), boardSize)
+			}
+			if got := len(board.EmptyPositions()); got != boardSize*boardSize-2 {
+				t.Errorf("число пустых клеток = %d, ожидалось %d", got, boardSize*boardSize-2)
+			}
+		})
 	}
 }
 
@@ -237,6 +258,10 @@ func TestGameMoveRejectsInvalidDirectionWithoutChangingState(t *testing.T) {
 }
 
 func newGameTestConfig(t *testing.T) campaign.Config {
+	return newGameTestConfigWithBoardSize(t, DefaultBoardSize)
+}
+
+func newGameTestConfigWithBoardSize(t *testing.T, boardSize int) campaign.Config {
 	t.Helper()
 
 	level := newTestLevel(t, 1)
@@ -246,6 +271,7 @@ func newGameTestConfig(t *testing.T) campaign.Config {
 	}
 
 	config, err := campaign.NewConfig(
+		boardSize,
 		100,
 		[]campaign.SpawnRule{{Cashback: level, Probability: probability}},
 		level,
@@ -276,6 +302,7 @@ func newMaxRewardGameTestConfig(t *testing.T) campaign.Config {
 		t.Fatalf("NewProbability() вернул неожиданную ошибку: %v", err)
 	}
 	config, err := campaign.NewConfig(
+		DefaultBoardSize,
 		100,
 		[]campaign.SpawnRule{{Cashback: rewards[0].Cashback, Probability: probability}},
 		rewards[len(rewards)-1].Cashback,
