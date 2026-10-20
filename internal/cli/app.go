@@ -2,28 +2,29 @@
 package cli
 
 import (
-	"cashbackmerge/internal/campaignjson"
 	"cashbackmerge/internal/game"
 	"cashbackmerge/internal/textview"
 	"fmt"
 	"io"
-	"os"
 )
 
-// Run загружает конфигурацию, создаёт начальное состояние и выводит поле
+// Run выполняет выбранную команду
 func Run(output io.Writer, options Options) error {
-	configFile, err := os.Open(options.ConfigPath)
-	if err != nil {
-		return fmt.Errorf("open config: %w", err)
+	switch options.Command {
+	case CommandPlay:
+		return runPlay(output, options.Play)
+	case CommandSimulate:
+		return runSimulation(options.Simulate)
+	default:
+		return fmt.Errorf("unknown command %q", options.Command)
 	}
+}
 
-	config, decodeErr := campaignjson.Decode(configFile)
-	closeErr := configFile.Close()
-	if decodeErr != nil {
-		return decodeErr
-	}
-	if closeErr != nil {
-		return fmt.Errorf("close config: %w", closeErr)
+// runPlay создаёт одну игру и выводит её начальное поле
+func runPlay(output io.Writer, options PlayOptions) error {
+	config, err := loadConfig(options.ConfigPath)
+	if err != nil {
+		return err
 	}
 
 	currentGame, err := game.NewGame(config, options.Seed)

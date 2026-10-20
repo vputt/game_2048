@@ -10,19 +10,25 @@ import (
 
 func TestRunLoadsConfigAndPrintsDeterministicInitialBoard(t *testing.T) {
 	const configJSON = `{
-  "movesLimit": 10,
-  "spawnRules": [{"cashback": "1", "probability": "1"}],
-  "maxRewardCashback": "1",
-  "maxRewardAllowedRate": "1",
-  "rewards": [{"cashback": "1", "name": "starter"}]
-}`
+		"movesLimit": 10,
+		"spawnRules": [{"cashback": "1", "probability": "1"}],
+		"maxRewardCashback": "1",
+		"maxRewardAllowedRate": "1",
+		"rewards": [{"cashback": "1", "name": "starter"}]
+	}`
 
 	configPath := filepath.Join(t.TempDir(), "campaign.json")
 	if err := os.WriteFile(configPath, []byte(configJSON), 0o600); err != nil {
 		t.Fatalf("WriteFile() вернул неожиданную ошибку: %v", err)
 	}
 
-	options := Options{ConfigPath: configPath, Seed: 42}
+	options := Options{
+		Command: CommandPlay,
+		Play: PlayOptions{
+			ConfigPath: configPath,
+			Seed:       42,
+		},
+	}
 	var firstOutput bytes.Buffer
 	if err := Run(&firstOutput, options); err != nil {
 		t.Fatalf("первый Run() вернул неожиданную ошибку: %v", err)

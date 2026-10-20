@@ -7,16 +7,44 @@ import (
 	"testing"
 )
 
-func TestParseOptions(t *testing.T) {
-	options, err := ParseOptions([]string{"-config", "campaign.json", "-seed", "42"}, &bytes.Buffer{})
+func TestParsePlayOptions(t *testing.T) {
+	options, err := ParseOptions(
+		[]string{"play", "-config", "campaign.json", "-seed", "42"},
+		&bytes.Buffer{},
+	)
 	if err != nil {
 		t.Fatalf("ParseOptions() вернул неожиданную ошибку: %v", err)
 	}
-	if options.ConfigPath != "campaign.json" {
-		t.Errorf("ConfigPath = %q, ожидалось %q", options.ConfigPath, "campaign.json")
+	if options.Command != CommandPlay {
+		t.Errorf("Command = %q, ожидалось %q", options.Command, CommandPlay)
 	}
-	if options.Seed != 42 {
-		t.Errorf("Seed = %d, ожидалось 42", options.Seed)
+	if options.Play.ConfigPath != "campaign.json" || options.Play.Seed != 42 {
+		t.Errorf("Play = %+v", options.Play)
+	}
+}
+
+func TestParseSimulateOptions(t *testing.T) {
+	options, err := ParseOptions([]string{
+		"simulate",
+		"-config", "campaign.json",
+		"-players", "100",
+		"-output", "report.json",
+	}, &bytes.Buffer{})
+	if err != nil {
+		t.Fatalf("ParseOptions() вернул неожиданную ошибку: %v", err)
+	}
+	if options.Command != CommandSimulate {
+		t.Errorf("Command = %q, ожидалось %q", options.Command, CommandSimulate)
+	}
+	want := SimulateOptions{
+		ConfigPath: "campaign.json",
+		Players:    100,
+		Strategy:   defaultStrategy,
+		Seed:       defaultSeed,
+		OutputPath: "report.json",
+	}
+	if options.Simulate != want {
+		t.Errorf("Simulate = %+v, ожидалось %+v", options.Simulate, want)
 	}
 }
 
@@ -25,8 +53,18 @@ func TestParseOptionsRejectsInvalidArguments(t *testing.T) {
 		name string
 		args []string
 	}{
-		{name: "missing config", args: nil},
-		{name: "unexpected positional argument", args: []string{"-config", "campaign.json", "extra"}},
+		{name: "аргументов нет", args: nil},
+		{name: "неизвестные аргмуенты", args: []string{"unknown"}},
+		{name: "нет явной команды play", args: []string{"-config", "campaign.json"}},
+		{name: "запуск обычной игры", args: []string{"play"}},
+		{name: "флаг симуляции передан play", args: []string{"play", "-config", "campaign.json", "-players", "10"}},
+		{name: "пробелы вокруг конфига play", args: []string{"play", "-config", " campaign.json "}},
+		{name: "запуск симуляции с отчетом", args: []string{"simulate", "-config", "campaign.json", "-output", "report.json"}},
+		{name: "запуск симуляции без отчета", args: []string{"simulate", "-config", "campaign.json", "-players", "10"}},
+		{name: "пробелы вокруг конфига", args: []string{"simulate", "-config", " campaign.json ", "-players", "10", "-output", "report.json"}},
+		{name: "пробелы вокруг отчета", args: []string{"simulate", "-config", "campaign.json", "-players", "10", "-output", " report.json "}},
+		{name: "неизвестная стратегия", args: []string{"simulate", "-config", "campaign.json", "-players", "10", "-output", "report.json", "-strategy", "unknown"}},
+		{name: "пробелы вокруг стратегии", args: []string{"simulate", "-config", "campaign.json", "-players", "10", "-output", "report.json", "-strategy", " random "}},
 	}
 
 	for _, test := range tests {

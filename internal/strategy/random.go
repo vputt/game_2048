@@ -39,5 +39,4 @@ func (r *Random) ChooseMove(board game.Board) (game.Direction, error) {
 
 	index := r.random.IntN(len(directions))
 	return directions[index], nil
-
 }

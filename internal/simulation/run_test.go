@@ -221,7 +221,7 @@ func recordingFactory(seeds *[]uint64) StrategyFactory {
 	}
 }
 
-func newSimulationConfig(t *testing.T, movesLimit int, maxReward uint32, allowedUnits uint32) campaign.Config {
+func newSimulationConfig(t *testing.T, movesLimit int, maxReward, allowedUnits uint32) campaign.Config {
 	t.Helper()
 
 	rewards := make([]campaign.Reward, 0)

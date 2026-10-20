@@ -18,7 +18,7 @@ var (
 )
 
 // RunGame запускает одну игру с независимыми генераторами игры и стратегии
-func RunGame(config campaign.Config, gameSeed uint64, strategySeed uint64, newStrategy StrategyFactory) (Result, error) {
+func RunGame(config campaign.Config, gameSeed, strategySeed uint64, newStrategy StrategyFactory) (Result, error) {
 	if newStrategy.Create == nil {
 		return Result{}, ErrNilStrategyFactory
 	}
@@ -115,7 +115,7 @@ func Run(config campaign.Config, players int, seed uint64, newStrategy StrategyF
 	return report, nil
 }
 
-func rewardRateStatus(maxRewardPlayers int, players int, allowed campaign.Probability) ReportStatus {
+func rewardRateStatus(maxRewardPlayers, players int, allowed campaign.Probability) ReportStatus {
 	actualScaled := uint64(maxRewardPlayers) * uint64(campaign.ProbabilityScale)
 	allowedScaled := uint64(players) * uint64(allowed.Units())
 	if actualScaled <= allowedScaled {
